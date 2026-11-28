@@ -13,6 +13,10 @@ public record ProfileResponse(
         double balance,
         List<String> watchedMediaIds
 ) {
+    public ProfileResponse {
+        watchedMediaIds = watchedMediaIds == null ? List.of() : List.copyOf(watchedMediaIds);
+    }
+    
     public static ProfileResponse from(UserProfile profile) {
         return new ProfileResponse(
                 profile.getId(),
