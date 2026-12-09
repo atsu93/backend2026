@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:18
+    container_name: streaming-db
+    environment:
+      POSTGRES_USER: course
+      POSTGRES_PASSWORD: course
+      POSTGRES_DB: streaming_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - streaming-data:/var/lib/postgresql
+
+volumes:
+  streaming-data:
